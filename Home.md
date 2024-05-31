@@ -1,3 +1,3 @@
 Welcome to the conval wiki!
 
-- [Rules File Format]
+- [[Rules File Format]]
