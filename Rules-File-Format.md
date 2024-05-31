@@ -25,7 +25,7 @@
 
 # Categories
 - name
-- operator: single|multi (optional)
+- operator_mode: single|multi (optional)
 - tx: one|two|multi|distributed (optional)
 - power: high|low|qrp (optional)
 - band_count: all|<number>|single (optional, requires bands)
