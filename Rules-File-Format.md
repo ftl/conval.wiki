@@ -9,8 +9,8 @@
 - [breaks](#duration-constraints-and-breaks) (optional)
 - [categories](#categories) (optional)
 - overlays: [classic, tb_wires, rookie, youth] (optional)
-- modes: all|[cw, ssb, fm, rtty, digital] (optional)
-- bands: all|[160m, 80m, 40m, 20m, 15m, 10m] (optional)
+- modes: [all, cw, ssb, fm, rtty, digital] (optional)
+- bands: [all, 160m, 80m, 40m, 20m, 15m, 10m] (optional)
 - [band_change_rules](#band-change-rules) (optional)
 - [properties](#properties) (optional)
 - [exchange](#exchange)
@@ -29,18 +29,18 @@
 - tx: one|two|multi|distributed (optional)
 - power: high|low|qrp (optional)
 - band_count: all|<number>|single (optional, requires bands)
-- bands: all|[160m, 80m, 40m, 20m, 15m, 10m] (optional)
-- modes: all|[cw, ssb, fm, rtty, digital] (optional)
+- bands: [all, 160m, 80m, 40m, 20m, 15m, 10m] (optional)
+- modes: [all, cw, ssb, fm, rtty, digital] (optional)
 - assisted: true|false (optional)
 - overlay: classic|tb_wires|rookie|youth (optional)
 - score_mode: strict|best (optional)
 - duration (optional)
 
 # Band Change Rules
-- operator_mode: single|multi
-- overlay: classic|tb_wires|rookie|youth
+- operator_mode: single|multi (optional)
+- overlay: classic|tb_wires|rookie|youth (optional)
 - grace_period
-- multiplier_exception: true|false
+- multiplier_exception: true|false (optional)
 
 # Properties
 - name
@@ -72,7 +72,7 @@
 - their_country (optional)
 - their_prefix (optional)
 - their_working_conditions (optional)
-- bands: all|[160m, 80m, 40m, 20m, 15m, 10m] (optional)
+- bands: [all, 160m, 80m, 40m, 20m, 15m, 10m] (optional)
 - property (optional)
 - except: list of strings (optional)
 - [property_constraints](#property-constraints) (optional)
@@ -92,4 +92,40 @@
 - other: true|false (optional)
 
 # Examples
-**TBD**
+- [setup](#example-setup)
+- [qsos](#example-qsos)
+- [score](#example-score)
+
+# Example Setup
+- my_call (optional)
+- my_contient: af|as|eu|na|sa|oc (optional)
+- my_country (optional)
+- grid_locator (optional)
+- operators: list of strings (optional)
+- operator_mode: single|multi (optional)
+- overlay: classic|tb_wires|rookie|youth (optional)
+- power: high|low|qrp (optional)
+- bands: [all, 160m, 80m, 40m, 20m, 15m, 10m] (optional)
+- modes: [all, cw, ssb, fm, rtty, digital] (optional)
+- my_exchange: map[property]string
+
+# Example QSOs
+- their_call (optional)
+- their_continent (optional)
+- their_country (optional)
+- time (optional)
+- band: 160m|80m|40m|20m|15m|10m (optional)
+- mode: cw|ssb|fm|rtty|digital (optional)
+- their_exchange: list of strings
+- [score](#example-qso-score)
+
+# Example QSO Score
+- points
+- multis
+- duplicate: true|false (optional)
+
+# Example Score
+- qsos
+- points
+- multis
+- total
