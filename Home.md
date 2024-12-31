@@ -9,6 +9,8 @@ Equipped with a rules file, you can use Conval to evaluate Cabrillo data in seve
 
 These functions can either be used on the command line, using the `conval` command, or in your own Go programs, using Conval as a Go library.
 
+You find all currently available rule files in the [`rules` folder](https://github.com/ftl/conval/tree/master/rules).
+
 # The Rules Model
 
 Most contest rules follow a common structure. They define:
