@@ -1,21 +1,54 @@
+The basic file format for rule files is [YAML](https://yaml.org/spec/). The following describes the specific data structures in use.
+
 # Top Level Elements
-- name
-- identifier
-- official_rules
-- upload_url
-- upload_format: cabrillo
-- duration (optional)
-- [duration-constraints](#duration-constraints-and-breaks) (optional, beta)
-- [breaks](#duration-constraints-and-breaks) (optional, beta)
-- [categories](#categories) (optional)
-- overlays: [classic, tb_wires, rookie, youth] (optional)
-- modes: [all, cw, ssb, fm, rtty, digital] (optional)
-- bands: [all, 160m, 80m, 40m, 20m, 15m, 10m] (optional)
-- [band_change_rules](#band-change-rules) (optional, beta)
-- [properties](#properties) (optional)
-- [exchange](#exchange)
-- [scoring](#scoring)
-- [examples](#examples) (optional)
+
+| Element | Purpose | Example |
+| --- | --- | --- |
+| name | The contest's human-readable name. | `name: CQ World Wide DX Contest CW` |
+| identifier | The contest's Cabrillo identifier. You can find a list of identifiers for example in [WA7BNM's contest calendar](https://www.contestcalendar.com/cabnames.php). | `identifier: CQ-WW-CW` |
+| official_rules | The URL of the contest's official rules description. | `official_rules: https://www.cqww.com/rules.htm` |
+| upload_url | The URL for uploading the final contest log. | `upload_url: https://cqww.com/logcheck/` |
+| upload_format | The accepted log file format, currently only `cabrillo` is supported. | `upload_format: cabrillo` |
+| duration (optional) | The contest's duration, using [Go's string representation](https://pkg.go.dev/time#ParseDuration) for durations. | `duration: 48h` |
+| [duration-constraints](#duration-constraints-and-breaks) (optional, beta) | The constraints regarding operation time. | see below |
+| [breaks](#duration-constraints-and-breaks) (optional, beta) | The constraints regarding required breaks. | see below |
+| [categories](#categories) (optional) | The contest's competition categories. | see below |
+| overlays (optional) | An overlay defines an additional set of restrictions. Common overlays are `classic`, `tb_wires`, `rookie`, or `youth`, but you may use any arbitrary name in this enumeration. The selected overlay is usually put into Cabrillo's `CATEGORY-OVERLAY` field. | `overlays: [classic, tb_wires, rookie, youth]` |
+| modes (optional) | The allowed operation modes. | `modes: [cw, ssb]` |
+| bands (optional) | The allowed bands for contest operation. | `bands: [160m, 80m, 40m, 20m, 15m, 10m]` |
+| [band_change_rules](#band-change-rules) (optional, beta) | The constraints regarding band changes. | see below |
+| [properties](#properties) (optional) | The description of contest-specific properties, which are used as exchanged information, or are relevant for the score calculation. | see below |
+| [exchange](#exchange) | The description of the exchanged information. | see below |
+| [scoring](#scoring) | The rules for calculating the final score. | see below |
+| [examples](#examples) (optional) | The example QSO data which may be used to validate the rules. | see below |
+
+*Optional* fields may be omitted or left blank. The data structures used in fields that are marked as *beta* are still under development and subject to change in the future.
+
+## Example: Basic Structure of a Rule File
+
+```yaml
+identifier: CQ-WW-CW
+name: CQ World Wide DX Contest CW
+official_rules: https://www.cqww.com/rules.htm
+upload_url: https://cqww.com/logcheck/
+upload_format: cabrillo
+duration: 48h
+duration-constraints:
+  ...
+breaks:
+  ...
+categories:
+  ...
+overlays: [tb_wires, rookie, classic, youth]
+modes: [cw]
+bands: [160m, 80m, 40m, 20m, 15m, 10m]
+exchange:
+  ...
+scoring:
+  ...
+examples:
+  ...
+```
 
 # Duration Constraints and Breaks
 - operator_mode: single|multi
