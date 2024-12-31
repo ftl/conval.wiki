@@ -50,12 +50,6 @@ examples:
   ...
 ```
 
-# Duration Constraints and Breaks
-- operator_mode: single|multi
-- overlay: classic|tb_wires|rookie|youth
-- duration
-- constraint_mode: total_time|active_time
-
 # Categories
 - name
 - operator_mode: single|multi (optional)
@@ -69,17 +63,11 @@ examples:
 - score_mode: strict|best (optional)
 - duration (optional)
 
-# Band Change Rules
-- operator_mode: single|multi (optional)
-- overlay: classic|tb_wires|rookie|youth (optional)
-- grace_period
-- multiplier_exception: true|false (optional)
-
 # Properties
 - name
 - label (optional)
-- values: list of strings (optional, use either values or expresion)
-- expression: regular expression (optional, use either values or expresion)
+- values: list of strings (optional, use either values or expression)
+- expression: regular expression (optional, use either values or expression)
 - source (optional)
 
 # Exchange
@@ -163,3 +151,19 @@ examples:
 - points
 - multis
 - total
+
+# Beta Sections
+The data structures for the following sections are still under development and subject to change.
+
+## Duration Constraints and Breaks
+- operator_mode: single|multi
+- overlay: classic|tb_wires|rookie|youth
+- duration
+- constraint_mode: total_time|active_time
+
+## Band Change Rules
+- operator_mode: single|multi (optional)
+- overlay: classic|tb_wires|rookie|youth (optional)
+- grace_period
+- multiplier_exception: true|false (optional)
+
