@@ -5,16 +5,16 @@
 - upload_url
 - upload_format: cabrillo
 - duration (optional)
-- [duration-constraints](#duration-constraints-and-breaks) (optional)
-- [breaks](#duration-constraints-and-breaks) (optional)
+- [duration-constraints](#duration-constraints-and-breaks) (optional, beta)
+- [breaks](#duration-constraints-and-breaks) (optional, beta)
 - [categories](#categories) (optional)
 - overlays: [classic, tb_wires, rookie, youth] (optional)
 - modes: [all, cw, ssb, fm, rtty, digital] (optional)
 - bands: [all, 160m, 80m, 40m, 20m, 15m, 10m] (optional)
-- [band_change_rules](#band-change-rules) (optional)
+- [band_change_rules](#band-change-rules) (optional, beta)
 - [properties](#properties) (optional)
 - [exchange](#exchange)
-- scoring
+- [scoring](#scoring)
 - [examples](#examples) (optional)
 
 # Duration Constraints and Breaks
