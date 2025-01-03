@@ -51,17 +51,62 @@ examples:
 ```
 
 # Categories
-- name
-- operator_mode: single|multi (optional)
-- tx: one|two|multi|distributed (optional)
-- power: high|low|qrp (optional)
-- band_count: all|<number>|single (optional, requires bands)
-- bands: [all, 160m, 80m, 40m, 20m, 15m, 10m] (optional)
-- modes: [all, cw, ssb, fm, rtty, digital] (optional)
-- assisted: true|false (optional)
-- overlay: classic|tb_wires|rookie|youth (optional)
-- score_mode: strict|best (optional)
-- duration (optional)
+
+| Name | Purpose/Values | Example |
+| --- | --- | --- |
+| name | The category's human-readable name. | `name: "SO-AB High"` |
+| operator_mode (optional) | `single`: single operator<br>`multi`: multi-operator | `operator_mode: "single"` |
+| tx (optional) | `one`: one transmitter<br>`two`: two transmitters<br>`multi`: multiple transmitters at the same location<br>`distributed`: multiple transmitters at different locations (see [CQ WPX](https://www.cqwpx.com/rules.htm)) | `tx: "one"` |
+| power (optional) | `high`: high power class<br>`low`: low power class<br>`qrp`: qrp power class<br>The exact criteria depend on the contest. | `power: "high"` |
+| band_count (optional, requires bands) | The number of allowed bands.<br>`all`: all defined bands are allowed<br>`<number>`: only &lt;number&gt; of the allowed bands may be used<br>`single`: only a single band may be used | `band_count: 3`<br>`bands: [160m, 80m, 40m, 20m, 15m, 10m]` |
+| bands (optional) | Defines all bands that may be used in the category. Currently only shortwave contest bands are supported: `all`, `160m`, `80m`, `40m`, `20m`, `15m`, `10m`<br>`all` is a placeholder for all shortwave contest bands. | `bands: [all]` |
+| modes | Defines the modes that may be used in the category. Possible values: `all`, `cw`, `ssb`, `fm`, `rtty`, `digital`<br>`all` is a placeholder for all modes. | `modes: [cw, ssb]` |
+| assisted (optional) | Indicates if any assisting tools (clusters, cw skimmer, etc.) are allowed in the category. The exact details depend on the contest | `assisted: true` |
+| overlay (optional) | The overlay for this category. The available overlays are defined at the top level. | `overlay: youth` |
+| score_mode (optional) | Defines how the overall score is calculated:<br>`strict`: only the number of bands defined in `band_count` may be used. If more bands are used, the claimed score is zero.<br>`best`: Any band may be used, best bands according to `band_count` are counted for the overall score. (see [YOTA Contest](https://www.ham-yota.com/contest/))<br>`strict` is the default and may be omitted. | `score_mode: best` |
+| duration (optional) | The maximum activity time in this category. | `duration: 6h` |
+
+## Example Categories
+
+*Single Operator, All Band, High Power* from [CQ WPX](https://www.cqwpx.com/rules.htm):
+```yaml
+categories:
+- name SO-AB High
+  operator_mode: single
+  power: hight
+  band_count: all
+```
+
+*Single Operator, Three Bands, Mixed Mode, "Open"* from [YOTA Contest](https://www.ham-yota.com/contest/)
+```yaml
+bands: [80m, 40m, 20m, 15m, 10m]
+modes: [cw, ssb]
+categories:
+- name: SO-3B Mixed (open)
+  operator_mode: single
+  band_count: 3
+  modes: [all]
+  score_mode: best
+```
+
+*Single Operator, All Bands, Mixed Mode, "YOTA"* from [YOTA Contest](https://www.ham-yota.com/contest/)
+```yaml
+bands: [80m, 40m, 20m, 15m, 10m]
+modes: [cw, ssb]
+- name: SO-AB Mixed (YOTA)
+  operator_mode: single
+  band_count: all
+  modes: [all]
+  overlay: youth
+```
+
+*Single Operator, All Bands, Mixed Mode, "YOTA12H"* from [HA-DX Contest](https://ha-dx.com/en/contest-rules)
+```yaml
+categories
+- name: YOUTH12H
+  operator_mode: single
+  overlay: youth
+```
 
 # Properties
 - name
