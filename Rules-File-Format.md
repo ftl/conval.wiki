@@ -109,11 +109,62 @@ categories
 ```
 
 # Properties
-- name
-- label (optional)
-- values: list of strings (optional, use either values or expression)
-- expression: regular expression (optional, use either values or expression)
-- source (optional)
+
+A *property* is one piece of data that is associated with one QSO and which has certain semantics. Properties are either directly entered as part of the QSO, or derived from other properties. They are used to associate semantics to the QSO exchange fields (see [Exchange](#exchange)) and to describe the conditions that are used to calculate the score of a given QSO (see [Scoring Rules](#scoring-rules)).
+
+Conval has a set of [predefined common properties](#predefined-properties), but must contests define specific data that is used as QSO exchange. The specific semantics of this data can be described using the `properties` data structure.
+
+| Name | Purpose/Values | Example |
+| --- | --- | --- |
+| name | The property's unique name. | `name: example_property` |
+| label (optional) | A short, human-readable label for the property. | `label: ex` |
+| values (optional, use either `values` or `expression`) | A list of valid values. | Hungarian Counties:<br>`values: [BN, BA, BE, BO, CS, FE, GY, HB, HE, SZ, KO, NG, PE, SO, SA, TO, VA, VE, ZA, BP]` |
+| expression (optional, use either `values` or `expression`) | A regular expression that valid values must match. | The DARC DOK:<br>`expression: "\\d*[A-Z][A-Z0-9ÄÖÜ-]*"` |
+| source (optional) | The name of the property that this one is derived from. The value of this property is usually derived by applying a regular expression on the source property. If the expression contains a capture group, the content of this capture group is used as value for the property. See the [example](#example-derived-property) below for more details about derived properties. | `source: other_property` |
+
+## Predefined Properties
+
+| Name | Description |
+| --- | --- |
+| age | The operator's age. |
+| callsign | Any callsign; maybe used in a memorial contest for as exchange. |
+| class | The operator class (depends on the contest, may contain only letters). |
+| cq_zone | The CQ zone. |
+| dxcc_prefix | The DXCC primary prefix. |
+| dxcc_zone | The DXCC zone. |
+| empty | Use this property to mark an exchange field that may be omitted. |
+| generic_number | Any number (may contain only digits). |
+| generic_text | Any text (may contain letters and digits, but must begin with a letter). |
+| member_number | A membership number. |
+| name | The operator's name. |
+| nm | "No Member", usually used in a club contest by non-members instead of the membership number. |
+| power | The used power (actual value depends on the contest, may contain letters and digits). |
+| itu_zone | The ITU zone. |
+| rst | The report. |
+| serial | The QSO's serial number. |
+| state_province | The US state or Canadian province, used in ARRL contests (see also [ARRL contest multipliers](https://contests.arrl.org/contestmultipliers.php)). |
+| their_call | The other operator's callsign. |
+| wae_entity | The WAE entity as defined [here](https://www.darc.de/der-club/referate/conteste/wae-dx-contest/en/wae-rules/) |
+| working_condition | The working condition:<br>*am* = aeronautical mobile<br>*m* = mobile<br>*mm* = maritime mobile<br>*p* = portable |
+| wpx_prefix | The prefix as used in the [CQ WPX](https://www.cqwpx.com/rules.htm) contests. |
+| | **DEPRECATED PROPERTIES** |
+| eu_region | eudx: EU region (deprecated) |
+| pa_province | pacc: province (deprecated) |
+| veron_entity | pacc: VERON entity (deprecated) |
+
+## Example Derived Property
+
+From the [*CQMM DX Contest*](http://www.cqmmdx.com/rules/):
+
+```yaml
+properties:
+- name: cqmm_exchange
+  expression: "((AF)|(AS)|(EU)|(NA)|(OC)|(SA))[CMQY]?"
+- name: cqmm_group
+  source: cqmm_exchange
+  expression: "[AENOS][ACFSU]([CMQY]?)"
+```
+The actual value of `cqmm_group` is taken from the expression's capture group, i.e. possible values are *C*, *M*, *Q*, or *Y*.
 
 # Exchange
 - my_continent (optional)
