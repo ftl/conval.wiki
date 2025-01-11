@@ -22,7 +22,7 @@ Most contest rules follow a common structure. They define:
 - calculation of QSO points and multipliers
 
 Conval's rules model resembles this structure and tries to represent all the relevant details that are needed to calculate the final score. Besides that, the rules model also contains:
-- general information: the name, the Cabrillo identifier, URLs, etc.
+- general information: the contest's name, its Cabrillo identifier, URLs for contest rules and log upload,
 - example QSO data to validate the rule description
 
 The latter allows to verify, that even complex rules are described correctly. Providing matching example QSO data feels like the natural way for describing the effects of a rule.
