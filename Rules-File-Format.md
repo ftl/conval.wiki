@@ -131,15 +131,14 @@ Conval has a set of [predefined common properties](#predefined-properties), but 
 | class | The operator class (depends on the contest, may contain only letters). |
 | cq_zone | The CQ zone. |
 | dxcc_prefix | The DXCC primary prefix. |
-| dxcc_zone | The DXCC zone. |
 | empty | Use this property to mark an exchange field that may be omitted. |
 | generic_number | Any number (may contain only digits). |
 | generic_text | Any text (may contain letters and digits, but must begin with a letter). |
+| itu_zone | The ITU zone. |
 | member_number | A membership number. |
 | name | The operator's name. |
 | nm | "No Member", usually used in a club contest by non-members instead of the membership number. |
 | power | The used power (actual value depends on the contest, may contain letters and digits). |
-| itu_zone | The ITU zone. |
 | rst | The report. |
 | serial | The QSO's serial number. |
 | state_province | The US state or Canadian province, used in ARRL contests (see also [ARRL contest multipliers](https://contests.arrl.org/contestmultipliers.php)). |
