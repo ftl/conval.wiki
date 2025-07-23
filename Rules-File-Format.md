@@ -118,9 +118,10 @@ Conval has a set of [predefined common properties](#predefined-properties), but 
 | --- | --- | --- |
 | name | The property's unique name. | `name: example_property` |
 | label (optional) | A short, human-readable label for the property. | `label: ex` |
-| values (optional, use either `values` or `expression`) | A list of valid values. | Hungarian Counties:<br>`values: [BN, BA, BE, BO, CS, FE, GY, HB, HE, SZ, KO, NG, PE, SO, SA, TO, VA, VE, ZA, BP]` |
-| expression (optional, use either `values` or `expression`) | A regular expression that valid values must match. | The DARC DOK:<br>`expression: "\\d*[A-Z][A-Z0-9ÄÖÜ-]*"` |
+| values (optional, use either `values`, `expression`, or `member_of`) | A list of valid values. | Hungarian Counties:<br>`values: [BN, BA, BE, BO, CS, FE, GY, HB, HE, SZ, KO, NG, PE, SO, SA, TO, VA, VE, ZA, BP]` |
+| expression (optional, use either `values`, `expression`, or `member_of`) | A regular expression that valid values must match. | The DARC DOK:<br>`expression: "\\d*[A-Z][A-Z0-9ÄÖÜ-]*"` |
 | source (optional) | The name of the property that this one is derived from. The value of this property is usually derived by applying a regular expression on the source property. If the expression contains a capture group, the content of this capture group is used as value for the property. See the [example](#example-derived-property) below for more details about derived properties. | `source: other_property` |
+| member_of (optional, use either `values`, `expression`, or `member_of`) | A URL of a members list in the call history file format. | The BCC members list:<br>`member_of: https://www.bavarian-contest-club.de/data/bcc-members.txt` |
 
 ## Predefined Properties
 
