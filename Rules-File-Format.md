@@ -167,13 +167,41 @@ properties:
 The actual value of `cqmm_group` is taken from the expression's capture group, i.e. possible values are *C*, *M*, *Q*, or *Y*.
 
 # Exchange
-- my_continent (optional)
-- my_country (optional)
-- their_continent (optional)
-- their_country (optional)
-- their_working_condition (optional)
-- additional_weight
-- fields: list of list of property names (optional)
+
+The *exchange* section defines the data that is exchanged in a contest QSO. It is possible to define multiple sets of exchange for participants that meet different conditions. 
+
+To find the best matching definition for a QSO, each definition is given a weight, depending on how many of its defined conditions are met by the QSO. The exchange definition with the highest weight wins.
+
+| Name | Purpose/Values | Example |
+| --- | --- | --- |
+| my_continent (optional) | Limit this exchange definition to QSOs where *my continent* matches the given value(s).<br/>Possible values: `af`, `an`, `as`, `eu`, `na`, `sa`. | `my_continent: [af, an, as, na, oc, sa]` matches continents but EU |
+| my_country (optional) | Limit this exchange definition to QSOs where *my country* matches the given value(s).<br/>Possible values are all primary DXCC prefixes. | `my_country: [not, k, ve]` matches all countries except USA and Canada |
+| their_continent (optional) | Limit this exchange definition to QSOs where *their continent* matches the given value(s).<br/>Possible values: `af`, `an`, `as`, `eu`, `na`, `sa`. | `their_continent: [eu]` matches the continent EU |
+| their_country (optional) | Limit this exchange definition to QSOs where *my country* matches the given value(s).<br/>Possible values are all primary DXCC prefixes. | `their_country: [k, ve]` matches USA and Canada |
+| their_working_condition (optional) | Limit this exchange definition to QSOs where *their working condition` matches the given value(s). | `their_working_condition: [mm]` matches *maritime mobile* stations |
+| additional_weight (optional) | Gives this exchange definition an additional weight to enforce precedence of this definition. | `additional_weight: 100` |
+| fields | A list of lists of property names that define the data that is exchanged in a contest QSO. | `fields:`<br/>`  - [rst]`<br/>`  - [serial]`<br/>`  - [member_number,nm]` |
+
+The lists defining countries, continents, or working conditions may have the value `not` as their first element. In this case the list is inverted.
+
+Example:
+- `their_country: [k, ve]` matches QSOs where the opposite station is from USA or Canada.
+- `their_country: [not, k, ve]` matches QSOs where the opposite stations is **not** from USA or Canada.
+
+Example: exchange definitions for the DARC XMAS contest
+
+German stations send their report and either *nm* or their DARC DOK. Foreign stations send their report and their serial number.
+
+```yaml
+exchange:
+- their_country: [dl]
+  fields:
+  - [rst]
+  - [nm, wag_dok]
+- fields:
+  - [rst]
+  - [serial]
+```
 
 # Scoring
 - [qsos](#scoring-rules) (optional)
