@@ -130,6 +130,7 @@ Conval has a set of [predefined common properties](#predefined-properties), but 
 | age | The operator's age. |
 | callsign | Any callsign; maybe used in a memorial contest for as exchange. |
 | class | The operator class (depends on the contest, may contain only letters). |
+| continent | The continent; maybe used as an exchange, e.g. in the LABRE-DX contest. |
 | cq_zone | The CQ zone. |
 | dxcc_prefix | The DXCC primary prefix. |
 | empty | Use this property to mark an exchange field that may be omitted. |
