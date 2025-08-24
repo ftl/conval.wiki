@@ -253,7 +253,7 @@ The following fields are only used for rules regarding multipliers:
 | my_value (optional) | Matches QSOs where *my value* of this property is equal to the given value. | `my_value: qro` |
 | their_value (optional) | Matches QSOs where *their value* of this property is equal to the given value.| `their_value: qrp` |
 | their_value_empty (optional) | Matches QSOs where *their value* of this property is empty. Possible values: `true`, `false` | |
-| their_value_not_empty (optional) | Matches QSOs where *their value* of this property is empty. Possible values: `true`, `false` | |
+| their_value_not_empty (optional) | Matches QSOs where *their value* of this property is empty. Possible values: `true`, `false` | see below |
 | same (optional) | Matches QSOs where *my value* and *their value* of this property are the same. | see below |
 | other (optional) | Matches QSOs where *my_value* and *their value* of this property are different. | see below |
 
@@ -282,43 +282,66 @@ scoring:
 ```
 
 # Examples
-- [setup](#example-setup)
-- [qsos](#example-qsos)
-- [score](#example-score)
 
-# Example Setup
-- my_call (optional)
-- my_contient: af|as|eu|na|sa|oc (optional)
-- my_country (optional)
-- grid_locator (optional)
-- operators: list of strings (optional)
-- operator_mode: single|multi (optional)
-- overlay: classic|tb_wires|rookie|youth (optional)
-- power: high|low|qrp (optional)
-- bands: [all, 160m, 80m, 40m, 20m, 15m, 10m] (optional)
-- modes: [all, cw, ssb, fm, rtty, digital] (optional)
-- my_exchange: map[property]string
+The *examples* section contains several list of example QSOs that are used to verify that the defined rules work as expected. Each example is divided into three subsections:
 
-# Example QSOs
-- their_call (optional)
-- their_continent (optional)
-- their_country (optional)
-- time (optional)
-- band: 160m|80m|40m|20m|15m|10m (optional)
-- mode: cw|ssb|fm|rtty|digital (optional)
-- their_exchange: list of strings
-- [score](#example-qso-score)
+- the [setup](#example-setup) defines the overall working conditions (bands, modes, *my* settings)
+- [qsos](#example-qsos) with their individual score is used to verify the score calculation
+- the overall score [score](#example-score) is also used to verify the score calculation
 
-# Example QSO Score
-- points
-- multis
-- duplicate: true|false (optional)
+In both the setup subsection and also in the individual example QSOs, only those fields relevant for the score calculation should be filled with data, to keep the examples comprehensible.
 
-# Example Score
-- qsos
-- points
-- multis
-- total
+Currently, only the score calculation is checked. In the future, also other rules, for example regarding the operation time or band changes, may be checked.
+
+## Example Setup
+
+| Name | Purpose/Values | Example |
+| --- | --- | --- |
+| my_call (optional) | The value for *my call*. | `my_call: dl1abc` |
+| my_contient (optional) | The value for *my continent*. Possible values: `af`, `as`, `eu`, `na`, `sa`, `oc` | `my_continent: eu` |
+| my_country (optional) | The primary DXCC prefix for *my country*. | `my_country: dl` |
+| grid_locator (optional) | The maidenhead grid locator for this station (currently not used for score calculation). | `grid_locator: jn59aa` |
+| operators (optional) | The list of operator callsigns (currently not used for score calculation). | `operators: [dl1abc,dl2abc] |
+| operator_mode (optional) | The operator mode (currently not used for score calculation). Possible values: `single`, `multi` | `operator_mode: multi` |
+| overlay (optional) | The rules overlay (currently not used for score calculation). Possible values: `classic`, `tb_wires`, `rookie`, `youth` | `overlay: classic` |
+| power (optional) | The output power (currently not used for score calculation). Possible values: `high`, `low`, `qrp` | `power: qrp` |
+| bands (optional) | The bands used in the contest. Possible values: `all`, 160m`, 80m`, 40m`, 20m`, 15m`, 10m` | `bands: [all]` uses all bands as defined in the contest rules |
+| modes (optional) | The modes used in the contest. Possible values: `all`, cw`, ssb`, fm`, rtty`, digital` | `modes: [all]` uses all the modes defined in the contest rules, for example ssb and cw |
+| my_exchange | The values for all parts of *my exchange* as a set of properties. | `my_exchange:`<br/>`  rst: 599`<br/>`  wag_dok: z99` |
+
+## Example QSOs
+
+| Name | Purpose/Values | Example |
+| --- | --- | --- |
+| their_call (optional) | The callsign of the opposite station. | `their_call: dl1abc` |
+| their_continent (optional) | The continent of the opposite station. | `their_continent: eu` |
+| their_country (optional) | The primary DXCC prefix of the opposite station's country. | `their_country: dl` |
+| time (optional) | The time of the QSO (currently not used for score calculation). | |
+| band (optional) | The band. Possible values: `160m`, `80m`, `40m`, `20m`, `15m`, `10m` | `band: 10m` |
+| mode (optional) | The mode. Possible values: `cw`, `ssb`, `fm`, `rtty`, `digital` | `mode: cw` |
+| their_exchange | Their exchange as a list of strings. | `their_exchange: [599, z99]´ |
+| [score](#example-qso-score) | The QSO's individual score. | [see below](#example-qso-score) |
+
+Country and continent information must be set explicitely. Those values are not automatically derived from the callsign.
+
+*Their exchange* is evaluated using the defined exchange configuration. This means, also the exchange parsing and the definition of user defined properties can be checked.
+
+### Example QSO Score
+
+| Name | Purpose/Values | Example |
+| --- | --- | --- |
+| points | The points for this QSO. Must also be filled out, if this is a duplicate QSO. | `points: 3` |
+| multis | The multipliers for this QSO. | `multis: 1` |
+| duplicate (optional) | Indicates if this is a duplicate QSO. Possible values: `true`, `false` | `duplicate: false` |
+
+## Example Score
+
+| Name | Purpose/Values | Example |
+| --- | --- | --- |
+| qsos | The number of QSOs. | `qsos: 7` |
+| points | The final number of QSO points (without the duplicate QSOs). | `points: 35` |
+| multis | The final number of multipliers. | `multis: 3` |
+| total | The total score. | `total: 105` |
 
 # Beta Sections
 The data structures for the following sections are still under development and subject to change.
