@@ -128,15 +128,17 @@ Conval has a set of [predefined common properties](#predefined-properties), but 
 | Name | Description |
 | --- | --- |
 | age | The operator's age. |
-| callsign | Any callsign; maybe used in a memorial contest for as exchange. |
+| callsign | Any callsign; may be used in a memorial contest for as exchange. |
 | class | The operator class (depends on the contest, may contain only letters). |
-| continent | The continent; maybe used as an exchange, e.g. in the LABRE-DX contest. |
+| continent | The continent; may be used as an exchange, e.g. in the LABRE-DX contest. |
 | cq_zone | The CQ zone. |
+| distance | **This property requires the *locator* property.** The distance in kilometers. |
 | dxcc_prefix | The DXCC primary prefix. |
 | empty | Use this property to mark an exchange field that may be omitted. |
 | generic_number | Any number (may contain only digits). |
 | generic_text | Any text (may contain letters and digits, but must begin with a letter). |
 | itu_zone | The ITU zone. |
+| locator | The maidenhead locator; may be used as exchange in a VHF/UHF contest. |
 | member_number | A membership number. |
 | name | The operator's name. |
 | nm | "No Member", usually used in a club contest by non-members instead of the membership number. |
@@ -235,6 +237,7 @@ When evaluating a specific QSO, each matching rule is assigned a weight, dependi
 | property_constraints | Defines more specific contraints for a certain [property](#properties). | [see below](#property-constraints) |
 | additional_weight | Gives this rule additional weight to give it precedence. | `additional_weight: 100` |
 | value | The value of QSOs matching this rule (either QSO points or multipliers). | `value: 5` |
+| value_of_property | The value of the QSO is determined by the given derived property. The actual value must be numerical. | `value_of_property: distance` |
 
 The following fields are only used for rules regarding multipliers:
 
