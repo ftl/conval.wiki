@@ -214,7 +214,7 @@ The *scoring* section describes all the set of rules for calculating the contest
 | multis | Defines the calculation rules for the multipliers. | [see below](#scoring-rules) |
 | multi_operation | Defines if the number of multis is multiplied with the QSO points (default) or added to the QSO points to calculate the overall contest score. Possible values: `multiply`, `add` | `multi_operation: add` |
 
-# Scoring Rules
+## Scoring Rules
 
 The QSO points and multipliers are calculated based on a set of scoring rules. Each rule defines a value and a set of constraints, under which the value is applied.
 
@@ -326,7 +326,7 @@ Country and continent information must be set explicitely. Those values are not 
 
 *Their exchange* is evaluated using the defined exchange configuration. This means, also the exchange parsing and the definition of user defined properties can be checked.
 
-### Example QSO Score
+## Example QSO Score
 
 | Name | Purpose/Values | Example |
 | --- | --- | --- |
