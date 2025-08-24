@@ -168,7 +168,7 @@ The actual value of `cqmm_group` is taken from the expression's capture group, i
 
 # Exchange
 
-The *exchange* section defines the data that is exchanged in a contest QSO. It is possible to define multiple sets of exchange for participants that meet different conditions. 
+The *exchange* section defines the data that is exchanged in a contest QSO. It is possible to define multiple sets of exchange for participants that meet different conditions.
 
 To find the best matching definition for a QSO, each definition is given a weight, depending on how many of its defined conditions are met by the QSO. The exchange definition with the highest weight wins.
 
@@ -186,7 +186,7 @@ The lists defining countries, continents, or working conditions may have the val
 
 Example:
 - `their_country: [k, ve]` matches QSOs where the opposite station is from USA or Canada.
-- `their_country: [not, k, ve]` matches QSOs where the opposite stations is **not** from USA or Canada.
+- `their_country: [not, k, ve]` matches QSOs where the opposite station is **not** from USA or Canada.
 
 Example: exchange definitions for the DARC XMAS contest
 
@@ -204,38 +204,82 @@ exchange:
 ```
 
 # Scoring
-- [qsos](#scoring-rules) (optional)
-- qso_band_rule: once|once_per_band|once_per_band_and_mode (optional)
-- [multis](#scoring-rules) (optional)
-- multi_operation: multiply|add (optional)
+
+The *scoring* section describes all the set of rules for calculating the contest score. It is divided in the subsections:
+
+| Name | Purpose/Values | Example |
+| --- | --- | --- |
+| qsos | Defines the calculation rules for QSO points. | [see below](#scoring-rules) |
+| qso_band_rule | Defines if the same station may be worked only once, once per band, or once per band and mode. Possible values: `once`, `once_per_band`, `once_per_band_and_mode` | `qso_band_rule: once_per_band` |
+| multis | Defines the calculation rules for the multipliers. | [see below](#scoring-rules) |
+| multi_operation | Defines if the number of multis is multiplied with the QSO points (default) or added to the QSO points to calculate the overall contest score. Possible values: `multiply`, `add` | `multi_operation: add` |
 
 # Scoring Rules
-- my_continent (optional)
-- my_country (optional)
-- my_prefix (optional)
-- my_working_condition (optional)
-- their_continent (optional)
-- their_country (optional)
-- their_prefix (optional)
-- their_working_condition (optional)
-- bands: [all, 160m, 80m, 40m, 20m, 15m, 10m] (optional)
-- property (optional)
-- except: list of strings (optional)
-- [property_constraints](#property-constraints) (optional)
-- band_rule: once|once_per_band|once_per_band_and_mode (optional)
-- additional_weight (optional)
-- value (optional)
+
+The QSO points and multipliers are calculated based on a set of scoring rules. Each rule defines a value and a set of constraints, under which the value is applied.
+
+When evaluating a specific QSO, each matching rule is assigned a weight, depending on how specific its constraints are. The more constraints a rule defines, the higher its weight is. The rule with the highest weight wins.
+
+| Name | Purpose/Values | Example |
+| --- | --- | --- |
+| my_continent | Restricts this rule to QSOs where *my continent* matches the given value(s). | `my_continent: [eu]` |
+| my_country | Restricts this rule to QSOs where *my country* matches the given value(s). | `my_country: [dl]` |
+| my_prefix | Restricts this rule to QSOs where *my prefix* matches the given value(s). | `my_prefix: [kh6, kl7, cy9, cy0]` |
+| my_working_condition | Restricts this rule to QSOs where *my working condition* matches the given value(s). | `my_working_condition: [not, p]` |
+| their_continent | Restricts this rule to QSOs where *their continent* matches the given value(s). | `their_continent: [not, eu]` |
+| their_country | Restricts this rule to QSOs where *their country* matches the given value(s). | `their_country: [k, ve]` |
+| their_prefix | Restricts this rule to QSOs where *their prefix* matches the given value(s). | `their_prefix: [dl1, dj1, dk1, dm1]` |
+| their_working_condition | Restricts this rule to QSOs with *their working condition* matchinge the given value(s). | `their_working_condition: [mm]` |
+| bands | Restricts this rule to QSOs on certain bands. | `bands: [160m, 80m]` |
+| property_constraints | Defines more specific contraints for a certain [property](#properties). | [see below](#property-constraints) |
+| additional_weight | Gives this rule additional weight to give it precedence. | `additional_weight: 100` |
+| value | The value of QSOs matching this rule (either QSO points or multipliers). | `value: 5` |
+
+The following fields are only used for rules regarding multipliers:
+
+| Name | Purpose/Values | Example |
+| --- | --- | --- |
+| property | The QSO's [property](#properties) that is used as multiplier. | `property: dxcc_entity` |
+| except | A list of values that are not counted as multiplier. | `except: [ha]` excludes the DXCC entity `ha` from the possible multipliers. |
+| band_rule | Defines if a multiplier counts once, once per band, or once per band and mode. Possible values: `once`, `once_per_band`, `once_per_band_and_mode` | `band_rule: once` |
 
 # Property Constraints
-- name
-- min (optional)
-- max (optional)
-- my_value (optional)
-- their_value (optional)
-- their_value_empty: true|false (optional)
-- their_value_not_empty: true|false (optional)
-- same: true|false (optional)
-- other: true|false (optional)
+
+| Name | Purpose/Values | Example |
+| --- | --- | --- |
+| name | The property's name. This could be either a [predefined](#predefined-properties) property, or a user defined one. | `name: class` |
+| min (optional) | The minimum value (for numerical properties). | `min: 26` |
+| max (optional) | The maximum value (for numerical properties). | `max: 16` |
+| my_value (optional) | Matches QSOs where *my value* of this property is equal to the given value. | `my_value: qro` |
+| their_value (optional) | Matches QSOs where *their value* of this property is equal to the given value.| `their_value: qrp` |
+| their_value_empty (optional) | Matches QSOs where *their value* of this property is empty. Possible values: `true`, `false` | |
+| their_value_not_empty (optional) | Matches QSOs where *their value* of this property is empty. Possible values: `true`, `false` | |
+| same (optional) | Matches QSOs where *my value* and *their value* of this property are the same. | see below |
+| other (optional) | Matches QSOs where *my_value* and *their value* of this property are different. | see below |
+
+## Examples
+
+They have a different ITU zone:
+```
+scoring:
+  qsos:
+  - property_constraints:
+    - name: itu_zone
+      their_value_not_empty: true
+      other: true
+    value: 2
+```
+
+They have the same ITU zone:
+```
+scoring:
+  qsos:
+  - property_constraints:
+    - name: itu_zone
+      their_value_not_empty: true
+      same: true
+    value: 1
+```
 
 # Examples
 - [setup](#example-setup)
@@ -290,4 +334,3 @@ The data structures for the following sections are still under development and s
 - overlay: classic|tb_wires|rookie|youth (optional)
 - grace_period
 - multiplier_exception: true|false (optional)
-
