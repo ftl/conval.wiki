@@ -243,7 +243,7 @@ The following fields are only used for rules regarding multipliers:
 | except | A list of values that are not counted as multiplier. | `except: [ha]` excludes the DXCC entity `ha` from the possible multipliers. |
 | band_rule | Defines if a multiplier counts once, once per band, or once per band and mode. Possible values: `once`, `once_per_band`, `once_per_band_and_mode` | `band_rule: once` |
 
-# Property Constraints
+## Property Constraints
 
 | Name | Purpose/Values | Example |
 | --- | --- | --- |
@@ -257,7 +257,7 @@ The following fields are only used for rules regarding multipliers:
 | same (optional) | Matches QSOs where *my value* and *their value* of this property are the same. | see below |
 | other (optional) | Matches QSOs where *my_value* and *their value* of this property are different. | see below |
 
-## Examples
+**Examples**
 
 They have a different ITU zone:
 ```
