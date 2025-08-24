@@ -357,3 +357,5 @@ The data structures for the following sections are still under development and s
 - overlay: classic|tb_wires|rookie|youth (optional)
 - grace_period
 - multiplier_exception: true|false (optional)
+- changes_per_hour: int (optional)
+- include_mode_changes: true|false (optional)
